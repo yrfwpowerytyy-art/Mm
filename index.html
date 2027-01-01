@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#101416" />
+    <meta name="description" content="Underground Trials — a WebGL trials motorcycle game." />
+    <title>UNDERGROUND TRIALS</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="loading"><div class="loader-mark">UT</div><div class="loading-title">UNDERGROUND TRIALS</div><div class="loading-sub">BUILDING THE COURSE...</div></div>
+      <canvas id="game"></canvas>
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="brand"><span class="brand-mark">UT</span><span>UNDERGROUND <b>TRIALS</b></span></div>
+          <div class="hud-stats"><span id="speed">0 <small>KM/H</small></span><span id="checkpoint">CHECKPOINT 01 / 05</span></div>
+          <button id="pause" class="icon-btn" aria-label="Pause">Ⅱ</button>
+        </div>
+        <div id="toast"></div>
+        <div class="touch-controls">
+          <div class="control-cluster left-cluster">
+            <button data-control="leanLeft" class="touch-btn lean">◀</button>
+            <button data-control="leanRight" class="touch-btn lean">▶</button>
+          </div>
+          <div class="control-cluster right-cluster">
+            <button data-control="brake" class="touch-btn brake">BRAKE</button>
+            <button data-control="throttle" class="touch-btn throttle">GAS</button>
+          </div>
+        </div>
+        <div class="bottom-hint">W / ↑ GAS&nbsp;&nbsp; S / ↓ BRAKE&nbsp;&nbsp; A D / ← → LEAN</div>
+      </div>
+      <div id="menu" class="screen">
+        <div class="menu-noise"></div>
+        <div class="menu-copy">
+          <div class="eyebrow"><span></span> UNDERGROUND MOTORSPORT PROJECT</div>
+          <h1>RIDE THE<br/><em>CONCRETE.</em></h1>
+          <p>Balance. Commit. Make the landing.</p>
+          <div class="menu-actions">
+            <button id="solo" class="primary-btn">START SOLO <span>↗</span></button>
+            <button id="coop" class="secondary-btn">3 PLAYER CO-OP <span>＋</span></button>
+          </div>
+          <div class="menu-foot"><span>WEBGL TRIALS EXPERIENCE</span><span>PRE-ALPHA 0.1</span></div>
+        </div>
+        <div class="menu-bike-label">TRIALS / 250</div>
+      </div>
+      <div id="pause-screen" class="screen hidden">
+        <div class="panel">
+          <div class="eyebrow">SESSION PAUSED</div><h2>TAKE A BREATH.</h2>
+          <button id="resume" class="primary-btn">RESUME <span>↗</span></button>
+          <button id="restart" class="secondary-btn">RESTART COURSE</button>
+          <button id="back-menu" class="text-btn">BACK TO MENU</button>
+        </div>
+      </div>
+      <div id="coop-screen" class="screen hidden">
+        <div class="panel">
+          <div class="eyebrow">TEAM SESSION</div><h2>RIDE TOGETHER.</h2>
+          <p>Host or join a room. Online co-op needs the companion Node server.</p>
+          <input id="room-code" maxlength="12" placeholder="ROOM CODE (e.g. GARAGE3)" />
+          <button id="host-room" class="primary-btn">HOST ROOM <span>↗</span></button>
+          <button id="join-room" class="secondary-btn">JOIN ROOM</button>
+          <div id="network-status">OFFLINE — START SOLO OR DEPLOY THE MULTIPLAYER SERVER</div>
+          <button id="coop-back" class="text-btn">BACK</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
